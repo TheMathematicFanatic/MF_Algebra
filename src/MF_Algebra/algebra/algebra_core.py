@@ -36,7 +36,8 @@ class AlgebraicAction(Action):
 		self.var_condition_dict = self.var_condition_dict or var_condition_dict
 		self.var_kwarg_dict = self.var_kwarg_dict or var_kwarg_dict
 		self.auto_addressmap = self.auto_addressmap or auto_addressmap
-		self.trigger_vars = list(map(Smarten, self.trigger_vars or trigger_vars)) if trigger_vars else trigger_vars
+		self.trigger_vars = self.trigger_vars or trigger_vars
+		self.trigger_vars = list(map(Smarten, self.trigger_vars))
 		self.trigger_addresses = self.trigger_addresses or trigger_addresses
 
 	def get_output_expression(self, input_expression=None):
