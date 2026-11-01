@@ -96,7 +96,7 @@ class alg_mul_R(EquationManeuver):
 	)
 	
 	def reverse(self):
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['11', '01', {'path_arc':-3}],
 			[[], '0*', {'run_time':0.5, 'delay':0.5}],
@@ -116,7 +116,7 @@ class alg_mul_L(EquationManeuver):
 	)
 
 	def reverse(self):
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['11', '00', {'path_arc':-3}],
 			[[], '0*', {'run_time':0.5, 'delay':0.5}],
@@ -135,7 +135,7 @@ class alg_pow_2_R(EquationManeuver):
 	)
 	
 	def reverse(self): # Hopefully this never happens lol
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['10f', '01', {'path_arc':1}],
 		)
@@ -152,7 +152,7 @@ class alg_pow_R(EquationManeuver):
 	)
 	
 	def reverse(self):
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['100', '01', {'path_arc':1}],
 			['10f', [], {'run_time':0.5}]
@@ -169,7 +169,7 @@ class alg_pow_e_L(EquationManeuver):
 	)
 	
 	def reverse(self):
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['10f', '00', {'path_arc':-1.5}],
 		)
@@ -186,7 +186,7 @@ class alg_pow_L(EquationManeuver):
 	)
 	
 	def reverse(self):
-		super().reverse()
+		self = super().reverse()
 		self.addressmap = (
 			['100', '00', {'path_arc':-1.5}],
 			['10f', [], {'run_time':0.5}]
