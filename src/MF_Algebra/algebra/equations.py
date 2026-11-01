@@ -227,31 +227,31 @@ class alg_pow_L(EquationManeuver):
 # 	trigger_addresses = ['0-']
 
 
-class alg_sub_L(EquationManeuver):
-	template1 = a - b | c
-	template2 = -b | c - a
-	trigger_vars = [a]
-	addressmap = (
-		['00', '11', {'path_arc':3}],
-		['0-', '0-'],
-		[[], '1-'],
-	)
-	var_condition_dict = {b: lambda exp: not exp.is_negative()}
+# class alg_sub_L(EquationManeuver):
+# 	template1 = a - b | c
+# 	template2 = -b | c - a
+# 	trigger_vars = [a]
+# 	addressmap = (
+# 		['00', '11', {'path_arc':3}],
+# 		['0-', '0-'],
+# 		[[], '1-'],
+# 	)
+# 	var_condition_dict = {b: lambda exp: not exp.is_negative()}
 
 
-class alg_div_L(EquationManeuver):
-	template1 = a / b | c
-	template2 = 1 / b | c / a
-	trigger_vars = [a]
-	addressmap = (
-		['00', '11', {'path_arc':4}],
-		['0/', '0/'],
-		[[], '00'],
-		[[], '1/'],
-	)
-	var_condition_dict = {
-		b: lambda exp: not isinstance(exp, Div),
-		a: lambda exp: not exp == 1
-	}
+# class alg_div_L(EquationManeuver):
+# 	template1 = a / b | c
+# 	template2 = 1 / b | c / a
+# 	trigger_vars = [a]
+# 	addressmap = (
+# 		['00', '11', {'path_arc':4}],
+# 		['0/', '0/'],
+# 		[[], '00'],
+# 		[[], '1/'],
+# 	)
+# 	var_condition_dict = {
+# 		b: lambda exp: not isinstance(exp, Div),
+# 		a: lambda exp: not exp == 1
+# 	}
 
 

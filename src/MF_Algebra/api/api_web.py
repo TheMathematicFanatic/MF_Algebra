@@ -99,6 +99,7 @@ class Scene:
 	
 	def add(self, *mobjects):
 		for mob in mobjects:
+			mob = mob.container
 			if not mob in self.mobjects:
 				self.mobjects.append(mob)
 		return self

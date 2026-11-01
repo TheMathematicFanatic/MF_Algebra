@@ -11,7 +11,7 @@ class Timeline(MF_Base):
 		auto_scale = 1,
 		auto_fit = [None, None, None],
 		auto_propagate = True,
-		maintain_position = True,
+		maintain_position = False,
 		show_past_steps = False,
 		past_steps_opacity = 0.4,
 		past_steps_direction = UP,
