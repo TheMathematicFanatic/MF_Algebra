@@ -1,7 +1,7 @@
 from ..expressions.expression_core import Expression
 from ..expressions.combiners.operations import Mul
 from ..api import Write, FadeOut, TransformByGlyphMap, AnimationGroup, TransformMatchingTex
-from ..utils import MF_Base, apply_addressmap, algebra_config, merge_dicts
+from ..utils import MF_Base, apply_addressmap, algebra_config, merge_dicts, merge_lists
 from functools import wraps
 from copy import deepcopy
 from typing import Literal
@@ -49,7 +49,7 @@ class Action(MF_Base):
 
 	### Animating ###
 
-	def get_universal_glyphmap(self, expA):
+	def get_universal_glyphmap(self, expA, include_unmentioned=True):
 		def process_entry(entry, expression:Expression):
 			if isinstance(entry, str): # Address, such as '102()'
 				return expression.get_glyphs_at_address(entry)
@@ -69,6 +69,16 @@ class Action(MF_Base):
 			)
 			for entry in addressmap
 		]
+		
+		if include_unmentioned:
+			mentionedA = set(merge_lists(*[entry[0] for entry in uv_glyphmap]))
+			unmentionedA = list(set(range(len(expA))) - mentionedA)
+			mentionedB = set(merge_lists(*[entry[1] for entry in uv_glyphmap]))
+			unmentionedB = list(set(range(len(expB))) - mentionedB)
+			assert len(unmentionedA) == len(unmentionedB)
+			for i,j in zip(unmentionedA, unmentionedB):
+				uv_glyphmap.append([[i],[j],{}])
+
 		return uv_glyphmap
 
 	def get_glyphmap(self, expA, expB, addressmap):
