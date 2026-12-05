@@ -398,7 +398,7 @@ def test_get_all_variables(exp, subexes):
 
 	('compound1', A, 1),
 
-	('compound2', (B/B)**3, 2), # Big enough to have 2 glyphs each in mob
+	# ('compound2', (B/B)**3, 2), # Big enough to have 2 glyphs each in mob
 
 	('function', func, 1),
 

@@ -4,6 +4,7 @@ import sys
 import math
 import asyncio
 
+
 if sys.implementation.name == 'micropython':
 	from jsffi import to_js
 elif sys.implementation.name == 'cpython' and sys.platform == 'emscripten':
