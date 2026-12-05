@@ -76,10 +76,10 @@ class BooleanVariables(ExpressionContainer):
 
 
 
-A = BooleanVariable('A', 1)
-B = BooleanVariable('B', 1)
-C = BooleanVariable('C', 1)
-D = BooleanVariable('D', 1)
+# A = BooleanVariable('A', 1)
+# B = BooleanVariable('B', 1)
+# C = BooleanVariable('C', 1)
+# D = BooleanVariable('D', 1)
 
-T = Boolean(True)
-F = Boolean(False)
+# T = Boolean(True)
+# F = Boolean(False)
