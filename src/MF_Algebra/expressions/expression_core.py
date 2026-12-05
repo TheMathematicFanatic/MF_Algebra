@@ -137,14 +137,14 @@ class Expression(MF_Base):
 			except:
 				raise ValueError(f"Invalid address: {address}")
 
+	def get_glyphs(self, address):
+		return self.get_glyphs_at_address(address)
+
 	def get_glyphs_at_addresses(self, *addresses):
 		result = []
 		for address in addresses:
 			result += self.get_glyphs_at_address(address)
 		return sorted(list(set(result)))
-
-	def get_glyphs(self, *addresses):
-		return self.get_glyphs_at_addresses(*addresses)
 
 	def get_left_paren_glyphs(self):
 		if not self.parentheses:
@@ -244,7 +244,7 @@ class Expression(MF_Base):
 			raise IndexError(f"No subexpression of {self} at address {address_string} .")
 
 	def get_subex(self, address_string):
-		return self.get_subex(address_string)
+		return self.get_subex_at_address(address_string)
 
 	def get_subexes_at_addresses(self, *addresses):
 		return {self.get_subex(ad) for ad in addresses}
