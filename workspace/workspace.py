@@ -1,20 +1,5 @@
-if __name__ == '__main__':
-	try:
-		from ..src.MF_Algebra import *	
-	except:
-		import sys
-		import os
-		# Add the src directory to the sys.path
-		sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
-		from MF_Tools.dual_compatibility import *
-		from MF_Algebra import *
-else:
-	import sys
-	import os
-	# Add the src directory to the sys.path
-	sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
-	from MF_Tools.dual_compatibility import *
-	from MF_Algebra import *
+from MF_Tools.dual_compatibility import *
+from MF_Algebra import *
 
 
 
@@ -2057,4 +2042,13 @@ class TimeWebTest(Scene):
 		self.embed()
 
 # TimeWebTest().construct()
+
+
+
+class SolveNov23(Scene):
+	def construct(self):
+		eq = 2*x**2 + 3 | 11
+		S = Solve(x) >> eq
+		S.play_all(self, wait_between=0.4)
+		self.embed()
 
