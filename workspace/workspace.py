@@ -2052,3 +2052,37 @@ class SolveNov23(Scene):
 		S.play_all(self, wait_between=0.4)
 		self.embed()
 
+
+class ActionScene1(Scene):
+	def construct(self):
+		algebra_config['autoparenmap_mode'] = 'stupid'
+		exps = [
+			3*(x+y**2),
+			PlusMinus(-b, sqrt(b**2-4*a*c))/(2*a),
+			(1/(1-x))**3,
+		]
+		title = Text('distribute_ applied to several expressions')
+		self.add(title.to_edge(UP))
+		for exp in exps:
+			T = exp >> distribute_()
+			T.get_vgroup().scale(2)
+			T.play_all(self)
+			self.wait()
+			self.play(FadeOut(T.mob))
+		
+
+class ActionScene2(Scene):
+	def construct(self):
+		algebra_config['autoparenmap_mode'] = 'stupid'
+		exps = [
+			
+		]
+		title = Text('swap_children_ applied to several expressions')
+		self.add(title.to_edge(UP))
+		for exp in exps:
+			T = exp >> swap_children_()
+			T.get_vgroup().scale(2)
+			T.play_all(self)
+			self.wait()
+			self.play(FadeOut(T.mob))
+		
