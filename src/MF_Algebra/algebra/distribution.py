@@ -21,7 +21,7 @@ left_distribute_table = {
 }
 
 right_distribute_table = {
-	Div: (Add, Sub),
+	Div: (Add, Sub, PlusMinus, MinusPlus),
 	Pow: (Mul, Div),
 }
 
@@ -53,9 +53,15 @@ class distribute_(Action):
 		self.mode, Outer, Inner = self.determine_mode(input_expression)
 		try:
 			if self.mode == 'left':
-				return Inner(*[Outer(input_expression.children[0],child) for child in input_expression.children[1].children])
+				return Inner(*[
+					Outer(input_expression.children[0], child)
+					for child in input_expression.children[1].children
+				])
 			if self.mode == 'right':
-				return Inner(*[Outer(child, input_expression.children[1]) for child in input_expression.children[0].children])
+				return Inner(*[
+					Outer(child, input_expression.children[1])
+					for child in input_expression.children[0].children
+				])
 		except:
 			pass
 		raise IncompatibleExpression(f'Cannot distribute {input_expression}')

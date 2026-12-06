@@ -47,6 +47,7 @@ class Action(MF_Base):
 		# define one of these in subclasses
 		return []
 
+
 	### Animating ###
 
 	def get_universal_glyphmap(self, expA, include_unmentioned=True):
