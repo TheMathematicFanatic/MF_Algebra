@@ -1,6 +1,6 @@
 from ..actions.action_core import Action, IncompatibleExpression
 from ..expressions.expression_core import Address
-from ..expressions.combiners.operations import Add, Sub, Mul, Div, Pow
+from ..expressions.combiners.operations import Add, Sub, Mul, Div, Pow, PlusMinus, MinusPlus
 from ..logic.operations import And, Or, Implies, Xor
 from ..sets.operations import Union, Intersection, Difference, CartesianProduct
 from ..utils import merge_dicts, merge_lists
@@ -8,7 +8,7 @@ from typing import Literal
 
 
 both_distribute_table = {
-	Mul: (Add, Sub),
+	Mul: (Add, Sub, PlusMinus, MinusPlus),
 	And: (Or, Xor),
 	Or: (And,),
 	Intersection: (Union, Difference),
