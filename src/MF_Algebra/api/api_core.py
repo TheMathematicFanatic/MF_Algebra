@@ -40,4 +40,4 @@ def decide_api_mode_from_env():
 		return 'ManimCE'
 	if find_spec('bpy'):
 		return 'Blender'
-	return 'None'
+	return 'Empty'
