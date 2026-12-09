@@ -8,19 +8,19 @@ from .api_core import decide_api_mode_from_env
 api_mode = decide_api_mode_from_env()
 
 if api_mode == 'ManimGL':
-	from .ManimGL.api_manimgl import *
+	from .ManimGL import *
 
 if api_mode == 'ManimCE':
-	from .ManimCE.api_manimce import *
+	from .ManimCE import *
 
 if api_mode == 'Web':
-	from .Web.api_web import *
+	from .Web import *
 
 if api_mode == 'Blender':
-	from .Blender.api_blender import *
+	from .Blender import *
 
 if api_mode == 'Empty':
-	from .Empty.api_empty import *
+	from .Empty import *
 
 
 

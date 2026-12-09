@@ -70,3 +70,15 @@ class _copy(_ModuleWrapper):
 		pass
 sys.modules['copy'] = _copy()
 
+
+
+# Convert all keys to strings to be better suited for conversion to js
+def convert_keys(py):
+	if isinstance(py, dict):
+		return {str(k): convert_keys(v) for k,v in py.items()}
+	elif isinstance(py, list):
+		return list(convert_keys(v) for v in py)
+	elif isinstance(py, tuple):
+		return tuple(convert_keys(v) for v in py)
+	else:
+		return py

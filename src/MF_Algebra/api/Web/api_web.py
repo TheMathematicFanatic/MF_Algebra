@@ -1,5 +1,5 @@
 import js
-from .api_core import MobHolderBase
+from ..api_core import MobHolderBase
 import sys
 import math
 import asyncio
@@ -7,15 +7,22 @@ import asyncio
 
 if sys.implementation.name == 'micropython':
 	from jsffi import to_js
+	def js_obj(py:dict|list|tuple):
+		from ..micropython_compatibility import convert_keys
+		return to_js(convert_keys(py)) 
+
 elif sys.implementation.name == 'cpython' and sys.platform == 'emscripten':
 	from pyodide.ffi import to_js
+	def js_obj(py:dict|list|tuple):
+		return to_js(py, dict_converter=js.Object.fromEntries)
+
 else:
 	raise ImportError('Something has gone wrong here, the web api should only activate in either pyodide or micropython.')
 
 
+from mfa_web import Stage
 
-def js_obj(d:dict):
-	return to_js(d, dict_converter=js.Object.fromEntries)
+
 
 
 class Glyph:
@@ -96,12 +103,11 @@ class Scene:
 	def __init__(self, dom_element=None):
 		self.dom_element = dom_element
 		self.mobjects = []
-		self.play_queue = []
 	
 	def add(self, *mobjects):
 		for mob in mobjects:
 			mob = mob.container
-			if not mob in self.mobjects:
+			if mob not in self.mobjects:
 				self.mobjects.append(mob)
 		return self
 
