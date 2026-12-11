@@ -37,9 +37,9 @@ class Expression(MF_Base):
 
 	def init_mob_colors(self):
 		if self.color:
-			self._mob.set_color(self.color)
+			self.set_color(self.color)
 		else:
-			self._mob.set_color(algebra_config['default_color'])
+			self.set_color(algebra_config['default_color'])
 			self.set_color_by_subex(algebra_config['always_color'])
 			self.set_color_by_children()
 
@@ -542,13 +542,23 @@ class Expression(MF_Base):
 
 	### Coloring ###
 
+	def set_colors_by_glyph(self, glyph_color_dict):
+		self._mob.set_colors_by_glyph(glyph_color_dict)
+		return self
+
+	def set_color(self, color):
+		self.color = color
+		self.set_colors_by_glyph({g:color for g in range(len(self))})
+		return self
+
 	def set_color_by_children(self):
 		addresses = self.get_all_addresses()
 		while addresses:
 			address = addresses.pop(0)
 			subex = self.get_subex(address)
 			if subex.color:
-				self[address+'_'].set_color(subex.color)
+				glyphs_to_color = self.get_glyphs_at_address(address+'_')
+				self.set_colors_by_glyph({g:subex.color for g in glyphs_to_color})
 				addresses = [ad for ad in addresses if not ad.startswith(address)]
 
 	def set_color_by_subex(self, subex_color_dict):
@@ -557,7 +567,8 @@ class Expression(MF_Base):
 				self.get_subex(ad).color = color
 				if self.get_subex(ad).parentheses and not subex.parentheses:
 					ad += '_'
-				self[ad].set_color(color)
+				glyphs_to_color = self.get_glyphs_at_address(ad)
+				self.set_colors_by_glyph({g:subex.color for g in glyphs_to_color})
 		return self
 
 	def get_color_of_subex(self, subex): # This is awful lol
@@ -565,7 +576,6 @@ class Expression(MF_Base):
 			subex = self.get_subex(ad)
 			if hasattr(subex, 'color'):
 				return subex.color		
-
 
 	### Utilities ###
 

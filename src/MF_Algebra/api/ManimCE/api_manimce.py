@@ -31,10 +31,16 @@ class MobHolder(MobHolderBase):
 	@classmethod
 	def get_mob_from_expression(cls, exp) -> manim.MathTex:
 		latex = add_spaces_around_brackets(str(exp))
-		tex = Tex(latex)
-		return tex
+		mob = Tex(latex)
+		return mob
 
 	def __getitem__(self, key):
 		return self.mobject[0][key]
 
+	def set_colors_by_glyph(self, glyph_color_dict):
+		for g,color in glyph_color_dict.items():
+			self.mobject[0][g].set_color(color)
+		return self
 
+	def __len__(self):
+		return len(self.mobject[0])

@@ -72,9 +72,12 @@ class MobHolder(MobHolderBase):
 		else:
 			return lambda *a, **k: None
 
-	def set_color(self, *args, **kwargs):
-		return None
+	def set_colors_by_glyph(self, glyph_color_dict):
+		return self
 	
+	def __len__(self):
+		return len(self.mobject)
+
 	def get_svg_string(self, *args, **kwargs):
 		return ''
 

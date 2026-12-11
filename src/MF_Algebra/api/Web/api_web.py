@@ -6,13 +6,13 @@ import asyncio
 
 
 if sys.implementation.name == 'micropython':
-	from jsffi import to_js
+	from jsffi import to_js, JsProxy
 	def js_obj(py:dict|list|tuple):
 		from ..micropython_compatibility import convert_keys
 		return to_js(convert_keys(py)) 
 
 elif sys.implementation.name == 'cpython' and sys.platform == 'emscripten':
-	from pyodide.ffi import to_js
+	from pyodide.ffi import to_js, JsProxy
 	def js_obj(py:dict|list|tuple):
 		return to_js(py, dict_converter=js.Object.fromEntries)
 
@@ -20,23 +20,23 @@ else:
 	raise ImportError('Something has gone wrong here, the web api should only activate in either pyodide or micropython.')
 
 
-from mfa_web import Stage
+from mfa_web import Stage, Player, RenderedExpression, buildStep
 
 
 
 
-class Glyph:
-	def __init__(self, element, character=None):
-		self.element = element
-		self.character = character
+# class Glyph:
+# 	def __init__(self, element, character=None):
+# 		self.element = element
+# 		self.character = character
 
-	def set_color(self, color):
-		self.element.style.fill = color
-		self.element.style.stroke = color
-		return self
+# 	def set_color(self, color):
+# 		self.element.style.fill = color
+# 		self.element.style.stroke = color
+# 		return self
 
-	def __repr__(self):
-		return f'Glyph({self.character})'
+# 	def __repr__(self):
+# 		return f'Glyph({self.character})'
 
 
 
@@ -71,16 +71,16 @@ class VGroup:
 
 
 
-class Tex(VGroup):
-	def __init__(self, latex, display=True):
-		self.container = js.MathJax.tex2svg(latex, js_obj({"display": display}))
-		svg = self.container.querySelector("svg")
-		flattened = js.mathjaxFlatten(svg)
-		for warning in flattened.warnings:
-			print(f"Warning - Glyph at {warning.at}: {warning.why}")
-		glyphs = [Glyph(s.el, s.ch) for s in flattened]
-		super().__init__(*glyphs)
-		self.glyphs = self.items
+# class Tex(VGroup):
+# 	def __init__(self, latex, display=True):
+# 		self.container = js.MathJax.tex2svg(latex, js_obj({"display": display}))
+# 		svg = self.container.querySelector("svg")
+# 		flattened = js.mathjaxFlatten(svg)
+# 		for warning in flattened.warnings:
+# 			print(f"Warning - Glyph at {warning.at}: {warning.why}")
+# 		glyphs = [Glyph(s.el, s.ch) for s in flattened]
+# 		super().__init__(*glyphs)
+# 		self.glyphs = self.items
 	
 
 
@@ -89,19 +89,30 @@ class Tex(VGroup):
 # MobHolder, will behave like a mobject
 class MobHolder(MobHolderBase):
 	@classmethod
-	def get_mob_from_expression(cls, exp) -> Tex:
+	def get_mob_from_expression(cls, exp) -> JsProxy:
 		latex = str(exp)
-		tex = Tex(latex)
-		return tex
+		mob = RenderedExpression.new(latex)
+		return mob
 
 	def __getitem__(self, key):
-		return self.mobject[key]
+		return self.mobject.glyphs[key]
 
+	def set_colors_by_glyph(self, glyph_color_dict):
+		self.mobject.setColors(js_obj(glyph_color_dict))
+		return self
+	
+	def __len__(self):
+		return self.mobject.glyphs.length
 
 
 class Scene:
 	def __init__(self, dom_element=None):
+		if dom_element is None:
+			dom_element = js.document.createElement('div')
+			js.document.body.appendChild(dom_element)
 		self.dom_element = dom_element
+		self.stage = Stage.new(dom_element)
+		self.player = Player.new()
 		self.mobjects = []
 	
 	def add(self, *mobjects):

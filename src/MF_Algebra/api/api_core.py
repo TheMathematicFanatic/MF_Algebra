@@ -15,10 +15,14 @@ class MobHolderBase:
 	
 	@classmethod
 	def get_mob_from_expression(cls, latex):
-		pass
+		raise NotImplementedError
 
 	def __len__(self):
-		return len(self.mobject)
+		raise NotImplementedError
+
+	def set_colors_by_glyph(self, glyph_color_dict):
+		raise NotImplementedError
+
 
 
 
