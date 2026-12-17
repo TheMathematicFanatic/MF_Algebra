@@ -40,7 +40,7 @@ class MF_Base:
 		raise NotImplementedError
 
 
-def apply_action_to_expression(A,B):
+def apply_action_to_expression(A, B):
 	from ..expressions.expression_core import Expression
 	from ..actions.action_core import Action
 	from ..timelines.timeline_core import Timeline
