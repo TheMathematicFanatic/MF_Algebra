@@ -1,5 +1,6 @@
 from ..api_core import MobHolderBase
 from ...utils.tex_strings import add_spaces_around_brackets
+from ...utils.config import algebra_config
 import manim
 import MF_Tools
 
@@ -32,6 +33,7 @@ class MobHolder(MobHolderBase):
 	def get_mob_from_expression(cls, exp) -> manim.MathTex:
 		latex = add_spaces_around_brackets(str(exp))
 		mob = Tex(latex)
+		mob.scale(algebra_config['global_mob_scale'])
 		return mob
 
 	def __getitem__(self, key):

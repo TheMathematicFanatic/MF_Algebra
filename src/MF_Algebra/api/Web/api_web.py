@@ -3,6 +3,7 @@ from ..api_core import MobHolderBase
 import sys
 import math
 import asyncio
+from ...utils.config import algebra_config
 
 
 if sys.implementation.name == 'micropython':
@@ -92,6 +93,7 @@ class MobHolder(MobHolderBase):
 	def get_mob_from_expression(cls, exp) -> JsProxy:
 		latex = str(exp)
 		mob = RenderedExpression.new(latex)
+		mob.scale(algebra_config['global_mob_scale'])
 		return mob
 
 	def __getitem__(self, key):

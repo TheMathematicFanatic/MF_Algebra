@@ -10,5 +10,6 @@ algebra_config = {
 	'fast_paren_length': True,
 	'fast_glyph_count': True,
 	'fast_root_length': True,
-	'autoparenmap_mode': 'none'
+	'autoparenmap_mode': 'none',
+	'global_mob_scale': 3,
 }
