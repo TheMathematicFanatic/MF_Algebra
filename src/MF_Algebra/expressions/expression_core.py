@@ -39,7 +39,7 @@ class Expression(MF_Base):
 		if self.color:
 			self.set_color(self.color)
 		else:
-			self.set_color(algebra_config['default_color'])
+			self.set_color(algebra_config['default_color'], set_attribute=False)
 			self.set_color_by_subex(algebra_config['always_color'])
 			self.set_color_by_children()
 
@@ -546,8 +546,9 @@ class Expression(MF_Base):
 		self._mob.set_colors_by_glyph(glyph_color_dict)
 		return self
 
-	def set_color(self, color):
-		self.color = color
+	def set_color(self, color, set_attribute=True):
+		if set_attribute:
+			self.color = color
 		self.set_colors_by_glyph({g:color for g in range(len(self))})
 		return self
 
