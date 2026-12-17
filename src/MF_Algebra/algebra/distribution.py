@@ -33,7 +33,6 @@ class distribute_(Action):
 		super().__init__(**kwargs)
 	
 	def determine_mode(self, input_expression):
-		input_expression = input_expression.get_subex(self.preaddress)
 		Outer = type(input_expression)
 		distribute_table = merge_dicts(both_distribute_table, left_distribute_table)
 		if Outer in distribute_table:
@@ -67,6 +66,7 @@ class distribute_(Action):
 		raise IncompatibleExpression(f'Cannot distribute {input_expression}')
 	
 	def get_addressmap(self, input_expression=None):
+		input_expression = input_expression.get_subex(self.preaddress)
 		self.mode, Outer, Inner = self.determine_mode(input_expression)
 		if self.mode == 'left':
 			num_children = len(input_expression.children[1].children)
