@@ -1,6 +1,5 @@
 from ..expression_core import *
 from .functions import Function, child, arg
-from ..numbers.integer import two
 
 
 class Rad(Function):
@@ -16,7 +15,10 @@ class Rad(Function):
 
 	def python_rule(self, x):
 		index = self.index.compute()
-		return x**(1/index)
+		if isinstance(index, int) and index % 2 == 1:
+			if not isinstance(x, complex) and x < 0:
+				return -1 * abs(x) ** (1/index)
+		return x ** (1/index)
 
 	@property
 	def index(self):
