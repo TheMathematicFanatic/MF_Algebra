@@ -4,6 +4,10 @@ import sys
 import math
 import asyncio
 from ...utils.config import algebra_config
+algebra_config.update({
+	'global_mob_scale': 1,
+	'default_color': '#000000'
+})
 
 
 if sys.implementation.name == 'micropython':
