@@ -25,7 +25,7 @@ else:
 	raise ImportError('Something has gone wrong here, the web api should only activate in either pyodide or micropython.')
 
 
-from mfa_web import Stage, Player, RenderedExpression, buildStep
+from mfa_web import Stage, Player, RenderedExpression, buildStep, gsap
 
 
 
@@ -139,10 +139,14 @@ class Scene:
 		return self
 
 	def wait(self, time):
-		pass
+		self.player.wait(time)
+		return self
 
-	def play(self, *animations, run_time=1, **kwargs):
-		pass
+	def play(self, *animations, run_time=None, **kwargs):
+		anim = AnimationGroup(*animations, run_time=run_time, **kwargs)
+		self.player.add(anim.gsap_timeline)
+		self.player.play()
+
 
 
 
@@ -164,9 +168,20 @@ def blank_class():
 
 
 
-Animation = blank_class()
+class Animation:
+	def __init__(self, gsap_timeline, run_time=None):
+		self.gsap_timeline = gsap_timeline
+		if run_time is not None:
+			gsap_timeline.duration(run_time)
 
-class AnimationGroup(Animation): pass
+class AnimationGroup(Animation):
+	def __init__(self, *animations, lag_ratio=0, **kwargs):
+		parent_timeline = gsap.timeline()
+		for anim in animations:
+			percent_overlap = '<' + str(lag_ratio * 100) + '%'
+			parent_timeline.add(anim.gsap_timeline, percent_overlap)
+		super().__init__(parent_timeline, **kwargs)
+
 
 class FadeIn(Animation): pass
 
@@ -178,7 +193,12 @@ class Create(Animation): pass
 
 class Uncreate(Animation): pass
 
-class TransformByGlyphMap(Animation): pass
+class TransformByGlyphMap(Animation):
+	# This guy's just gonna hold the data but then the scene is going to turn it into the buildStep
+	def __init__(self, mobA, mobB, glyphmap):
+		self.mobA = mobA
+		self.mobB = mobB
+		self.glyphmap = glyphmap
 
 class TransformMatchingTex(Animation): pass
 
@@ -188,6 +208,8 @@ class TransformMatchingTex(Animation): pass
 class numpy_like_array(list):
 	def __mul__(self, other):
 		return numpy_like_array([element*other for element in self])
+	def __add__(self, other):
+		return numpy_like_array([a+b for a,b in zip(self, other)])
 
 
 UP = numpy_like_array([0, 1, 0])
@@ -196,6 +218,64 @@ LEFT = numpy_like_array([-1, 0, 0])
 RIGHT = numpy_like_array([1, 0, 0])
 PI = math.pi
 TAU = 2*math.pi
+
+
+
+
+
+
+class GSAPScene(Scene):
+	def __init__(self, *args, **kwargs):
+		from ...timelines import Timeline
+		self.timeline = Timeline()
+		super().__init__(*args, **kwargs)
+
+	def add_expression(self, exp):
+		self.timeline >> exp
+		exp = self.timeline.expressions[-1]
+		self.stage.adopt(exp.mob, 40, 60)
+		write_anim = Animation(buildStep(
+			self.stage,
+			None,
+			exp.mob,
+			js_obj([['Write', list(range(len(exp))), {}]])
+		))
+		self.play(write_anim)
+
+	def add_action(self, act):
+		self.timeline >> act
+		expA = self.timeline.expressions[-2]
+		expB = self.timeline.expressions[-1]
+		self.stage.adopt(expB.mob, 40, 60)
+		anim = Animation(buildStep(
+			self.stage,
+			expA.mob,
+			expB.mob,
+			js_obj(act.get_universal_glyphmap(expA))
+		))
+		self.play(anim)
+
+	def add_timeline(self, timeline):
+		timeline = self.timeline.expressions[-1] >> timeline
+		for act in timeline.actions:
+			if act is not None:
+				self.add_action(act)
+
+	def __rshift__(self, obj):
+		from ...expressions import Expression
+		from ...actions import Action
+		from ...timelines import Timeline
+		if isinstance(obj, Expression):
+			self.add_expression(obj)
+		elif isinstance(obj, Action):
+			self.add_action(obj)
+		elif isinstance(obj, Timeline):
+			self.add_timeline(obj)
+		else:
+			print('Uh oh you cannot do that')
+		return self
+
+
 
 
 
