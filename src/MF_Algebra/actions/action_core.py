@@ -72,10 +72,10 @@ class Action(MF_Base):
 		]
 		
 		if include_unmentioned:
-			mentionedA = set(merge_lists(*[entry[0] for entry in uv_glyphmap]))
-			unmentionedA = list(set(range(len(expA))) - mentionedA)
-			mentionedB = set(merge_lists(*[entry[1] for entry in uv_glyphmap]))
-			unmentionedB = list(set(range(len(expB))) - mentionedB)
+			mentionedA = merge_lists(*[entry[0] for entry in uv_glyphmap])
+			unmentionedA = [i for i in range(len(expA)) if i not in mentionedA]
+			mentionedB = merge_lists(*[entry[1] for entry in uv_glyphmap])
+			unmentionedB = [j for j in range(len(expB)) if j not in mentionedB]
 			assert len(unmentionedA) == len(unmentionedB)
 			for i,j in zip(unmentionedA, unmentionedB):
 				uv_glyphmap.append([[i],[j],{}])
