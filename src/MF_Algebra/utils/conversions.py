@@ -1,5 +1,4 @@
 import re
-import asteval
 from . import merge_dicts
 
 
@@ -87,6 +86,8 @@ def text_to_MF_Algebra(text):
 			'cot' : cot,
 		}
 	)
+
+	import asteval
 	aeval = asteval.Interpreter(symtable=symtable)
 
 	return aeval(rewrite_expression(text))

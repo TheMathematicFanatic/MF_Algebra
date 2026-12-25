@@ -76,7 +76,16 @@ class Action(MF_Base):
 			unmentionedA = [i for i in range(len(expA)) if i not in mentionedA]
 			mentionedB = merge_lists(*[entry[1] for entry in uv_glyphmap])
 			unmentionedB = [j for j in range(len(expB)) if j not in mentionedB]
-			assert len(unmentionedA) == len(unmentionedB)
+			assert len(unmentionedA) == len(unmentionedB), (
+				'Lengths of unmentioned indices do not match. \n'
+				f'{expA = } \n'
+				f'{expB = } \n'
+				f'{addressmap = } \n'
+				f'{mentionedA = } \n'
+				f'{mentionedB = } \n'
+				f'{unmentionedA = } \n'
+				f'{unmentionedB = } \n'
+			)
 			for i,j in zip(unmentionedA, unmentionedB):
 				uv_glyphmap.append([[i],[j],{}])
 
