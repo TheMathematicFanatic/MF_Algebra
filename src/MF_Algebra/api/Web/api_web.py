@@ -6,7 +6,8 @@ import asyncio
 from ...utils.config import algebra_config
 algebra_config.update({
 	'global_mob_scale': 1,
-	'default_color': '#000000'
+	'default_color': '#000000',
+	'autoparenmap_mode': 'stupid'
 })
 
 
@@ -233,7 +234,7 @@ class GSAPScene(Scene):
 	def add_expression(self, exp):
 		self.timeline >> exp
 		exp = self.timeline.expressions[-1]
-		self.stage.adopt(exp.mob, 40, 60)
+		self.stage.adopt(exp.mob)
 		write_anim = Animation(buildStep(
 			self.stage,
 			None,
@@ -242,11 +243,11 @@ class GSAPScene(Scene):
 		))
 		self.play(write_anim)
 
-	def add_action(self, act):
+	def add_action(self, act, waittime=0.25):
 		self.timeline >> act
 		expA = self.timeline.expressions[-2]
 		expB = self.timeline.expressions[-1]
-		self.stage.adopt(expB.mob, 40, 60)
+		self.stage.adopt(expB.mob)
 		anim = Animation(buildStep(
 			self.stage,
 			expA.mob,
@@ -254,6 +255,8 @@ class GSAPScene(Scene):
 			js_obj(act.get_universal_glyphmap(expA))
 		))
 		self.play(anim)
+		if waittime:
+			self.wait(waittime)
 
 	def add_timeline(self, timeline):
 		timeline = self.timeline.expressions[-1] >> timeline
@@ -265,6 +268,8 @@ class GSAPScene(Scene):
 		from ...expressions import Expression
 		from ...actions import Action
 		from ...timelines import Timeline
+		from ...utils.type_fixing import Smarten
+		obj = Smarten(obj)
 		if isinstance(obj, Expression):
 			self.add_expression(obj)
 		elif isinstance(obj, Action):
@@ -280,9 +285,21 @@ class GSAPScene(Scene):
 
 
 
+WIDGETS = {}
+
+def widget(cls):
+	WIDGETS.idk
+
+class Widget:
+	pass
 
 
 
 
-
-
+def mount_sequence(host, script):
+	import textwrap
+	scene = GSAPScene(host)
+	namespace = {'scene': scene}
+	exec('from MF_Algebra import *', namespace)   # the script gets MFA's names, like the playground prompt
+	exec(textwrap.dedent(script), namespace)      # run the teacher's code with `scene` in it
+	return scene
