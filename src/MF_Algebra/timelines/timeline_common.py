@@ -63,7 +63,8 @@ class Solve(AutoTimeline):
 	def __init__(self,
 		solve_for: Expression | None = None,
 		first_expression: Expression | None = None,
-		preferred_side: Literal['left', 'right'] = 'left',
+		final_preferred_side: Literal['left', 'right'] = 'left',
+		always_preferred_side: Literal['left', 'right', None] = None,
 		auto_evaluate: bool = True,
 		**kwargs
 	):
@@ -71,7 +72,8 @@ class Solve(AutoTimeline):
 		self.solve_for = solve_for
 		self.auto_evaluate = auto_evaluate
 		self.all_actions_to_try = []
-		self.preferred_side = preferred_side
+		self.final_preferred_side = final_preferred_side
+		self.always_preferred_side = always_preferred_side
 		from ..algebra.equations import EquationManeuver
 		for maneuver_ in EquationManeuver.__subclasses__():
 			self.all_actions_to_try += [
@@ -93,6 +95,12 @@ class Solve(AutoTimeline):
 			return None
 		current_address = current_addresses[0]
 
+		if self.always_preferred_side:
+			if current_address[0] == '0' and self.always_preferred_side == 'right':
+				return swap_children_()
+			if current_address[0] == '1' and self.always_preferred_side == 'left':
+				return swap_children_()
+
 		if self.auto_evaluate:
 			try:
 				result = (Evaluate(last_exp)).decide_next_action(0)
@@ -102,9 +110,9 @@ class Solve(AutoTimeline):
 				pass
 		if len(current_address) == 1:
 			self._solved = True
-			if current_address == '1' and self.preferred_side == 'left':
+			if current_address == '1' and self.final_preferred_side == 'left':
 				return swap_children_()
-			elif current_address == '0' and self.preferred_side == 'right':
+			elif current_address == '0' and self.final_preferred_side == 'right':
 				return swap_children_()
 			else:
 				return None

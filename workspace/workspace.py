@@ -548,7 +548,7 @@ class BackgroundAlgebra(Scene):
 		var_color = random.choice([RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE])
 		S = Solve(
 			solve_for=var,
-			preferred_side='left',
+			final_preferred_side='left',
 			auto_color={var:var_color},
 			auto_fit=[10, 6, None]
 		)
@@ -1783,7 +1783,7 @@ class GraphByIntercept(Scene):
 		DecimalNumber
 
 	def draw_line(self):
-		solved_eq = self.eq >= Solve(y, preferred_side='left')
+		solved_eq = self.eq >= Solve(y, final_preferred_side='left')
 		f = lambda val: solved_eq.right.substitute({x:val}).compute()
 		graph = self.ax.get_graph(f, x_range=[-24,24])
 		graph.set_color(self.eq_color)
