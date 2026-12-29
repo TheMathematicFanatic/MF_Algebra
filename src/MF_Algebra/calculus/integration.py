@@ -43,17 +43,17 @@ class Int_ConstantMultiple_dx_(Int_ConstantMultiple_):
 class Int_SumRule_(IntegralRule):
 	template1 =	I(a+v)
 	template2 =	I(a) + I(v)
-	addressmap = [['1+', '+']]
+	template_addressmap = [['1+', '+']]
 
 class Int_SumRule_dx_(IntegralRule):
 	template1 =	I((u+v)*dx)
 	template2 =	I(u*dx) + I(v*dx)
-	addressmap = [['10+', '+']]
+	template_addressmap = [['10+', '+']]
 
 class Int_DifferenceRule_(IntegralRule):
 	template1 =	I(a-v)
 	template2 =	I(a) - I(v)
-	addressmap = [['1-', '-']]
+	template_addressmap = [['1-', '-']]
 
 class Int_PowerRule_dx_(IntegralRule):
 	template1 = I(x**n*dx)
@@ -65,7 +65,7 @@ class Int_PowerRule_dx_(IntegralRule):
 class Int_DifferenceSumRule_dx_(IntegralRule):
 	template1 =	I((u-v)*dx)
 	template2 =	I(u*dx) - I(v*dx)
-	addressmap = [['10-', '-']]
+	template_addressmap = [['10-', '-']]
 
 
 class IntegrationByParts_(IntegralRule):

@@ -28,17 +28,17 @@ class ConstantMultipleRule_(DerivativeRule):
 class SumRule_(DerivativeRule):
 	template1 =	d(x+y)
 	template2 =	d(x) + d(y)
-	addressmap = [['1+', '+']]
+	template_addressmap = [['1+', '+']]
 
 class DifferenceRule_(DerivativeRule):
 	template1 =	d(x-y)
 	template2 =	d(x) - d(y)
-	addressmap = [['1-', '-']]
+	template_addressmap = [['1-', '-']]
 
 class ProductRule_(DerivativeRule):
 	template1 =	d(x*y)
 	template2 =	y*d(x) + x*d(y)
-	addressmap = [['1*', '+'], [[], '0*'], [[], '1*']]
+	template_addressmap = [['1*', '+'], [[], '0*'], [[], '1*']]
 
 class QuotientRule_(DerivativeRule):
 	template1 =	d(x/y)
@@ -47,13 +47,13 @@ class QuotientRule_(DerivativeRule):
 class PowerRule_(DerivativeRule):
 	template1 =	d(x**n)
 	template2 =	n * x**(n-1) * d(x)
-	addressmap = [['11', '0110'], [[], '011-1']]
+	template_addressmap = [['11', '0110'], [[], '011-1']]
 	var_kwarg_dict = {n:{'path_arc':2}}
 
 class ExponentialRule_(DerivativeRule):
 	template1 =	d(n**x)
 	template2 =	ln(n) * n**x * d(x)
-	addressmap = [[[], '000']]
+	template_addressmap = [[[], '000']]
 
 # class ChainRule(DerivativeRule):
 # 	template1 = d(f(y))
@@ -78,7 +78,7 @@ for func1, func2 in function_derivatives:
 	class deriv_func_rule(DerivativeRule):
 		template1 = d(func1)
 		template2 = func2*dx
-		addressmap = [
+		template_addressmap = [
 			[f1_x_ad+'1', f2_x_ad+'0'],
 			['!'+f1_x_ad+'1', '!'+f2_x_ad+'0']
 		]

@@ -10,7 +10,7 @@ from itertools import product
 class AlgebraicAction(Action):
 	template1 = None
 	template2 = None
-	addressmap = []
+	template_addressmap = []
 	auto_addressmap = True
 	var_condition_dict = {}       # Example {c: lambda exp: isinstance(exp, Number)}
 	var_kwarg_dict = {}           # Example {a:{'path_arc':PI}}
@@ -32,7 +32,7 @@ class AlgebraicAction(Action):
 		super().__init__(**kwargs)
 		self.template1 = Smarten(self.template1) or Smarten(template1)
 		self.template2 = Smarten(self.template2) or Smarten(template2)
-		self.addressmap = self.addressmap or list(extra_addressmaps)
+		self.template_addressmap = self.template_addressmap or list(extra_addressmaps)
 		self.var_condition_dict = self.var_condition_dict or var_condition_dict
 		self.var_kwarg_dict = self.var_kwarg_dict or var_kwarg_dict
 		self.auto_addressmap = self.auto_addressmap or auto_addressmap
@@ -45,7 +45,7 @@ class AlgebraicAction(Action):
 		return self.template2.substitute(var_dict)
 
 	def get_addressmap(self, input_expression=None):
-		addressmap = [] if self.addressmap is None else list(self.addressmap)
+		addressmap = [] if self.template_addressmap is None else list(self.template_addressmap)
 
 		if not self.auto_addressmap:
 			return addressmap
@@ -86,9 +86,9 @@ class AlgebraicAction(Action):
 		# swaps input and output templates
 		result = self.copy()
 		result.template1, result.template2 = result.template2, result.template1
-		if result.addressmap is None:
+		if result.template_addressmap is None:
 			return result
-		new_addressmap = deepcopy(result.addressmap)
+		new_addressmap = deepcopy(result.template_addressmap)
 		for entry in new_addressmap:
 			entry[0], entry[1] = entry[1], entry[0]
 			if len(entry) == 3 and 'path_arc' in entry[2].keys():
@@ -97,7 +97,7 @@ class AlgebraicAction(Action):
 				entry[0] = self.introducer
 			if entry[1] in (FadeIn, Write):
 				entry[1] = self.remover
-		result.addressmap = new_addressmap
+		result.template_addressmap = new_addressmap
 		return result
 
 	def get_all_variables(self):

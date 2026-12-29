@@ -5,10 +5,10 @@ from .action_core import Action
 class AddressMapAction(Action):
 	def __init__(self, *addressmap, **kwargs):
 		super().__init__(**kwargs)
-		self.addressmap = addressmap
+		self.template_addressmap = addressmap
 
 	def get_addressmap(self, input_expression, **kwargs):
-		return self.addressmap
+		return self.template_addressmap
 
 
 class GlyphMapAction(Action):

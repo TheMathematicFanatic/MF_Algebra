@@ -1,6 +1,6 @@
 from ..expressions.expression_core import Expression
 from ..api import Write, FadeOut, TransformByGlyphMap
-from ..utils import MF_Base, apply_addressmap, algebra_config, merge_dicts, merge_lists
+from ..utils import MF_Base, apply_addressmap, algebra_config, merge_dicts, merge_lists, Smarten
 from copy import deepcopy
 
 
@@ -23,7 +23,7 @@ class Action(MF_Base):
 			self.label = label
 
 	def accept_input(self, input_expression:Expression):
-		self.input_expression = input_expression
+		self.input_expression = Smarten(input_expression)
 		self.reset_caches()
 		return self
 
