@@ -45,7 +45,7 @@ def apply_action_to_expression(A, B):
 	from ..actions.action_core import Action
 	from ..timelines.timeline_core import Timeline
 	if isinstance(A, Expression) and isinstance(B, Action):
-		return B.get_output_expression(A)
+		return B.wrapped_get_output_expression(A)
 	elif isinstance(A, Expression) and isinstance(B, Timeline):
 		timeline = B.copy() >> A
 		return timeline.expressions[-1]

@@ -132,7 +132,7 @@ swap = swap_children_()
 
 class commute_(swap_children_):
 	def get_output_expression(self, input_expression):
-		from ..expressions.combiners import Add, Mul, Equation
+		from ..expressions.combiners import Add, Mul, Equation #TODO
 		from ..logic.operations import And, Or, Xor, Iff
 		if isinstance(input_expression, (Add, Mul, Equation, And, Or, Xor, Iff)):
 			if len(input_expression.children) != 2:

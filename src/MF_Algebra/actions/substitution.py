@@ -25,7 +25,7 @@ class substitute_(Action):
 		self.maintain_color = maintain_color
 		super().__init__(**kwargs)
 
-	def get_output_expression(self, input_expression: Expression | None = None):
+	def get_output_expression(self, input_expression: Expression):
 		result = input_expression.substitute(self.sub_dict)
 		if self.maintain_color:
 			for from_subex, to_subex in self.sub_dict.items():
@@ -35,7 +35,7 @@ class substitute_(Action):
 					result.get_subex(address).color = color
 		return result
 
-	def get_addressmap(self, input_expression: Expression | None = None):
+	def get_addressmap(self, input_expression: Expression, output_expression: Expression):
 		target_addresses = []
 		for var in self.sub_dict:
 			target_addresses += input_expression.get_subex(self.preaddress).get_addresses_of_subex(var)
@@ -50,22 +50,6 @@ class substitute_(Action):
 			for i,ad in enumerate(target_addresses):
 				addressmap.append([ad, FadeOut, {'shift': self.fade_shift, 'delay': self.lag*i}])
 				addressmap.append([FadeIn, ad, {'shift': self.fade_shift, 'delay': self.lag*i}])
-
-		# # Horrible bandaid for the problem of multiplication symbols changing and ruining the addressmap
-		# # I am certain that there is a general and elegant way to do this, along with parentheses changes,
-		# # and other such aesthetic matters which don't change the tree, but I still haven't figured it out.
-		# from ..expressions.combiners.operations import Mul
-		# input_expression = input_expression.copy()
-		# output_expression = self.get_output_expression(input_expression.copy())
-		# for ad in output_expression.get_all_addresses():
-		# 	in_subex = input_expression.get_subex(ad)
-		# 	out_subex = output_expression.get_subex(ad)
-		# 	if isinstance(in_subex, Mul) and isinstance(out_subex, Mul):
-		# 		if in_subex.symbol == '' and out_subex.symbol != '':
-		# 			addressmap.append([ad, ad+'*'])
-		# 		if in_subex.symbol != '' and out_subex.symbol == '':
-		# 			addressmap.append([ad+'*', ad])
-
 		return addressmap
 		
 	def __repr__(self):
@@ -98,10 +82,10 @@ class substitute_into_(Action):
 			raise ValueError(f'Invalid value for substitution_variable: {substitution_variable}')
 		super().__init__(**kwargs)
 
-	def get_output_expression(self, input_expression: Expression | None = None):
+	def get_output_expression(self, input_expression:Expression):
 		return self.outer_expression.substitute({self.substitution_variable: input_expression})
 
-	def get_addressmap(self, input_expression: Expression | None = None):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		sub_into_addresses = self.outer_expression.get_addresses_of_subex(self.substitution_variable)
 		addressmap = [
 			['', ad]
@@ -109,7 +93,7 @@ class substitute_into_(Action):
 		]
 		return addressmap
 	
-	def get_animation(self, *args, **kwargs):
+	def get_animation(self, *args, **kwargs): #TODO
 		return super().get_animation(*args, auto_fade=True, auto_resolve_delay=0.75, **kwargs)
 
 
@@ -120,8 +104,8 @@ class replace_with_(Action):
 		self.expression = expression
 		super().__init__(**kwargs)
 	
-	def get_output_expression(self, input_expression: Expression | None = None):
+	def get_output_expression(self, input_expression:Expression):
 		return self.expression
 	
-	def get_addressmap(self, input_expression: Expression | None = None):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		return [['', '']]

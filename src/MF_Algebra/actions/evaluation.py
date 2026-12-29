@@ -16,7 +16,7 @@ class evaluate_(Action):
 		self.allowed_type = allowed_type
 		super().__init__(**kwargs)
 
-	def get_output_expression(self, input_expression=None):
+	def get_output_expression(self, input_expression:Expression):
 		try:
 			output = input_expression.evaluate()
 			if self.allowed_type:
@@ -30,9 +30,9 @@ class evaluate_(Action):
 				output.color = new_color
 		return output
 
-	def get_addressmap(self, input_expression=None):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		return [
-			['', ''] # Extension by preaddress is done by decorator!
+			['', '']
 		]
 	
 	def get_trigger_addresses(self, input_expression):

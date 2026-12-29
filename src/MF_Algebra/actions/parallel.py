@@ -8,7 +8,7 @@ class ParallelAction(Action):
 		self.lag = lag
 		for act in self.actions:
 			act.get_addressmap_decorators = (Action.preaddress_get_addressmap,)
-			# The parent will handle the parens and op changes because it could be "between" the children
+			# The parent will handle the parens and op changes because they could be "between" the children
 		super().__init__(**kwargs)
 	
 	def accept_input(self, input_expression: Expression):
@@ -21,13 +21,13 @@ class ParallelAction(Action):
 			act.reset_caches(**kwargs)
 		return super().reset_caches(**kwargs)
 	
-	def get_output_expression(self, input_expression):
+	def get_output_expression(self, input_expression:Expression):
 		expr = input_expression
 		for action in self.actions:
 			expr = action.get_output_expression(expr)
 		return expr
 	
-	def get_addressmap(self, input_expression, output_expression):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		total_addressmap = []
 		for i,act in enumerate(self.actions):
 			for entry in act.addressmap:

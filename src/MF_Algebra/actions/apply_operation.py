@@ -35,7 +35,7 @@ class apply_binary_operation_(Action):
 			raise ValueError(f'Invalid side: {self.side}. Must be left or right.')
 		return output_expression
 
-	def get_addressmap(self, input_expression):
+	def get_addressmap(self, input_expression, output_expression):
 		if self.side == 'right':
 			return [
 				['', '0'],
@@ -90,10 +90,10 @@ class apply_unary_operation_(Action):
 		self.introducer = introducer or self.introducer
 		super().__init__(**kwargs)
 
-	def get_output_expression(self, input_expression):
+	def get_output_expression(self, input_expression:Expression):
 		return self.OpClass(input_expression)
 
-	def get_addressmap(self, input_expression):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		return [
 			['', '0'],
 			[[], '+', {'delay':0.5}],

@@ -11,6 +11,9 @@ class change_color_(Action):
 		input_expression.color = self.color
 		input_expression.set_color_by_children()
 		return input_expression
+	
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
+		return [['','']]
 
 
 class give_parentheses_(Action):
@@ -25,7 +28,7 @@ class give_parentheses_(Action):
 		input_expression.give_parentheses(self.paren_bool, self.paren_symbols)
 		return input_expression
 	
-	def get_addressmap(self, input_expression:Expression):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression):
 		if self.paren_bool and not input_expression.parentheses:
 			return [[[], '()'], ['_', '_']]
 		elif not self.paren_bool and input_expression.parentheses:
