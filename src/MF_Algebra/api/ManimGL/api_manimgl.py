@@ -5,6 +5,8 @@ import manimlib
 import MF_Tools
 
 MF_Tools.normalize_tex_svg_globally()
+from functools import partialmethod
+manimlib.Tex.__init__ = partialmethod(manimlib.Tex.__init__, additional_preamble=MF_Tools.LOGRAD)
 
 
 # Universal to ManimGL mapping

@@ -6,10 +6,12 @@ import math
 
 
 class Log(Function):
-	string_code = ['\\log_', child, arg]
-	glyph_code = [3, child, arg]
+	# string_code = ['\\log_', child, arg]
+	# glyph_code = [3, child, arg]
+	string_code = ['\\lograd', '[', child, ']', arg]
+	glyph_code = [child, 2, arg]
 	def __init__(self, base, **kwargs):
-		kwargs.setdefault('parentheses_mode', 'strong')
+		kwargs.setdefault('parentheses_mode', 'never')
 		super().__init__(
 			symbol = '\\log',
 			children = [base],

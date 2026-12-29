@@ -5,6 +5,9 @@ import manim
 import MF_Tools
 
 MF_Tools.normalize_tex_svg_globally()
+template = manim.TexTemplate()
+template.add_to_preamble(MF_Tools.LOGRAD)
+manim.TexTemplate.set_default(tex_template=template)
 
 
 # Universal to ManimCE mapping
