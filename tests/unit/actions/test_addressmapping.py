@@ -17,6 +17,8 @@ puzzle_admap_A = [
 
 	('admap3', '12', [['1', []]], None),
 
+	('admap4', '', [['1_', '1'], ['1()', []]], {''}),
+
 	('puzzleA1', '1', puzzle_admap_A, {'01', '11'}),
 
 	('puzzleA2', '0', puzzle_admap_A, None), # Hmm what should this output...

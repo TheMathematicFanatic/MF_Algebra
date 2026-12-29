@@ -234,20 +234,23 @@ class Expression(MF_Base):
 
 	### Subexpressions ###
 
-	def get_subex_at_address(self, address_string):
+	def get_subex_at_address(self, address_string, permissive=False):
 		# Returns the Expression object corresponding to the subexpression at the given address.
 		if address_string == '':
 			return self
 		elif int(address_string[0]) < len(self.children):
 			return self.children[int(address_string[0])].get_subex(address_string[1:])
 		else:
-			raise IndexError(f"No subexpression of {self} at address {address_string} .")
+			if permissive:
+				return self
+			else:
+				raise IndexError(f"No subexpression of {self} at address {address_string} .")
 
-	def get_subex(self, address_string):
-		return self.get_subex_at_address(address_string)
+	def get_subex(self, address_string, **kwargs):
+		return self.get_subex_at_address(address_string, **kwargs)
 
-	def get_subexes_at_addresses(self, *addresses):
-		return {self.get_subex(ad) for ad in addresses}
+	def get_subexes_at_addresses(self, *addresses, **kwargs):
+		return {self.get_subex(ad, **kwargs) for ad in addresses}
 
 	def get_all_subexpressions_with_condition(self, condition):
 		result = set()

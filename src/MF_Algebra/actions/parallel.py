@@ -1,44 +1,46 @@
+from ..expressions.expression_core import Expression
 from .action_core import Action
 
 
 class ParallelAction(Action):
-	def __init__(self, *actions, lag=0, **kwargs):
+	def __init__(self, *actions:Action, lag=0, **kwargs):
 		self.actions = list(actions)
 		self.lag = lag
+		for act in self.actions:
+			act.get_addressmap_decorators = (Action.preaddress_get_addressmap,)
+			# The parent will handle the parens and op changes because it could be "between" the children
 		super().__init__(**kwargs)
 	
-	def get_output_expression(self, input_expression=None):
+	def accept_input(self, input_expression: Expression):
+		for act in self.actions:
+			act.accept_input(input_expression)
+		return super().accept_input(input_expression)
+	
+	def reset_caches(self, **kwargs):
+		for act in self.actions:
+			act.reset_caches(**kwargs)
+		return super().reset_caches(**kwargs)
+	
+	def get_output_expression(self, input_expression):
 		expr = input_expression
 		for action in self.actions:
 			expr = action.get_output_expression(expr)
 		return expr
 	
-	get_addressmap_decorators = ( # This application proves that this is a great architecture!
-		Action.preaddressmap, # This one is needed so that if the parallel has an additional pread it can be applied,
-		# Action.autoparenmap, # But these two are not needed because they're already handled by the constituents... I think?
-		# Action.autoopmap, # Actually I think I can imagine some crazy cases where this isn't quite sufficient.... ughhh
-		# Action.autokwargmap, # Idek about this guy
-	)
-	def get_addressmap(self, input_expression=None):
+	def get_addressmap(self, input_expression, output_expression):
 		total_addressmap = []
 		for i,act in enumerate(self.actions):
-			for entry in act.get_addressmap(input_expression):
+			for entry in act.addressmap:
 				if len(entry) == 2: entry.append({})
 				entry[2]['delay'] = entry[2].get('delay', 0) + i*self.lag
 				total_addressmap.append(entry)
 		return total_addressmap
 
-	def __or__(self, other):
-		if isinstance(other, ParallelAction):
-			return ParallelAction(*self.actions, *other.actions)
-		elif isinstance(other, Action):
-			return ParallelAction(*self.actions, other)
-		else:
-			raise ValueError("Can only use | with other ParallelAction or Action")
-	
-	def __ror__(self, other):
+	def create_parallel(self, other):
 		if isinstance(other, Action):
-			return ParallelAction(other, *self.actions)
+			return ParallelAction(*self.actions, other)
+		elif isinstance(other, ParallelAction):
+			return ParallelAction(*self.actions, *other.actions)
 		else:
 			return NotImplemented
 
