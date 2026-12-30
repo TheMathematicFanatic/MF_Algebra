@@ -11,7 +11,7 @@ Examples include:
 - YouTube, TikTok, or livestream videos (including ad-monetized but free-to-watch content)
 - Classroom or teaching materials shared openly
 
-If you fall into this category, please consider supporting development through [GitHub Sponsors](https://github.com/sponsors/themathematicfanatic) or [Buy Me A Coffee](buymeacoffee.com/themathematicfanatic).
+If you fall into this category, please consider supporting development through [Patreon](https://www.patreon.com/TheMathematicFanatic) or [Buy Me A Coffee](buymeacoffee.com/themathematicfanatic).
 
 Attribution to the author, John Connell / The Mathematic Fanatic, is appreciated in any published works (e.g., video credits, documentation).
 
@@ -24,7 +24,7 @@ Any other use requires a **commercial license**. This includes:
 - Textbooks, e-books, or other paid publications
 
 For licensing inquiries, please contact:  
-[johnconnelltutor@gmail.com]
+[john@algebrainia.com]
 
 ---
 
