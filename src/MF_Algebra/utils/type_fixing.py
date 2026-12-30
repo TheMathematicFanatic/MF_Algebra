@@ -9,7 +9,7 @@ def Smarten(input):
 
 	from .base_class import MF_Base
 	if isinstance(input, MF_Base):
-		return input.copy()
+		return input.copy() #TODO should this really copy? why or why not?
 
 	if isinstance(input, bool):
 		# must come before int because bool is a subclass of int

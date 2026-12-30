@@ -1,6 +1,6 @@
 from MF_Algebra import *
 
-
+swap_children_
 class swap_children_(Action):
 	def get_output_expression(self, input_expression):
 		exp = input_expression.copy()
@@ -87,24 +87,23 @@ class TestNewActions(Scene):
 
 		p = pow_(3)
 
-		A = three/six+eight/16
-		e.accept_input(A)
-		out = e.output_expression
-		admap = e.get_addressmap(A, out)
-
+		A = 100/(five+13)
+		sr.accept_input(A)
 		self.add(A.mob)
-		self.play(e.get_animation())
+		# self.play(e.get_animation())
 		self.embed()
 
 
 
 
-e = evaluate_().right()
-A = five*(three+eight)
-e.accept_input(A)
-out = e.output_expression
-admap = e.get_addressmap(A, out)
-admap2 = e.addressmap
-glyphmap = e.glyphmap
-# e.get_animation()
-None
+# e = evaluate_().right()
+# A = five*(three+eight)
+# e.accept_input(A)
+# out = e.output_expression
+# admap = e.get_addressmap(A, out)
+# admap2 = e.addressmap
+# glyphmap = e.glyphmap
+# # e.get_animation()
+# None
+
+

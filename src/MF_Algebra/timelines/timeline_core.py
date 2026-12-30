@@ -47,7 +47,6 @@ class Timeline(MF_Base):
 			self.propagate(start_at=index)
 		self.apply_aesthetics_to_expression(index)
 
-
 	def apply_aesthetics_to_expression(self, index):
 		expression = self.expressions[index]
 		if self.auto_color:
@@ -113,7 +112,7 @@ class Timeline(MF_Base):
 		expA = self.get_expression(index)
 		expB = self.get_expression(index+1)
 		if action:
-			Animation = action.get_animation()(expA, expB, **kwargs)
+			Animation = action.get_animation(**kwargs)
 		else:
 			from ..api import TransformMatchingTex
 			Animation = TransformMatchingTex(expA.mob, expB.mob, **kwargs)
