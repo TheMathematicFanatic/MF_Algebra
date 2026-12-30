@@ -252,7 +252,7 @@ class GSAPScene(Scene):
 			self.stage,
 			expA.mob,
 			expB.mob,
-			js_obj(act.get_universal_glyphmap(expA))
+			js_obj(act.glyphmap)
 		))
 		self.play(anim)
 		if waittime:

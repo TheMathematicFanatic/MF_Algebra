@@ -176,17 +176,15 @@ class TimeWeb(MF_Base):
 			json['graph'][exp_hash] = {'outgoing':[], 'incoming':[]}
 			for act, out_hash in outgoing:
 				act_hash = int(str(hash((act, exp_hash, out_hash)))[:15])
-				uvg = act.get_universal_glyphmap(exp)
 				label = act.get_label()
-				trigger_glyphs = act.get_trigger_glyphs(exp) if not skip_trigger else []
 				json['actions'][act_hash] = {
 					'action'         : act.__class__.__name__,
 					'label'          : label,
 					'from_exp'       : exp_hash,
 					'to_exp'         : out_hash,
 					'preaddress'     : act.preaddress,
-					'glyphmap'       : uvg,
-					'trigger_glyphs' : trigger_glyphs,
+					'glyphmap'       : act.glyphmap,
+					'trigger_glyphs' : act.get_trigger_glyphs(),
 				}
 				json['graph'][exp_hash]['outgoing'].append((act_hash, out_hash))
 			for act, in_hash in incoming:

@@ -15,7 +15,7 @@ class Action(MF_Base):
 	label:str = '[default action label]'
 	def __init__(self, label = None):
 		self.preaddress:str = ''
-		self.input_expression:Expression|None = None
+		self._input_expression:Expression|None = None
 		self._output_expression:Expression|None = None
 		self._addressmap:list|None = None
 		self._glyphmap:list|None = None
@@ -23,32 +23,36 @@ class Action(MF_Base):
 			self.label = label
 
 	def accept_input(self, input_expression:Expression):
-		self.input_expression = Smarten(input_expression)
+		self._input_expression = Smarten(input_expression)
 		self.reset_caches()
 		return self
 
-	def reset_caches(self, include_input=False, include_output=True):
-		if include_input:
-			self.input_expression = None
-		if include_output:
-			self._output_expression = None
-		self._addressmap = None
-		self._glyphmap = None
+	@property
+	def input_expression(self):
+		if self._input_expression is None:
+			raise ValueError(f'Action {self} has not yet accepted an input and so its input cannot be called')
+		return self._input_expression
+
+	def reset_caches(self, include_input=False, include_output=True, include_addressmap=True, include_glyphmap=True):
+		if include_input: self._input_expression = None
+		if include_output: self._output_expression = None
+		if include_addressmap: self._addressmap = None
+		if include_glyphmap: self._glyphmap = None
 		return self
 
 
 
 	@property
-	def output_expression(self):
+	def output_expression(self) -> Expression:
 		if self._output_expression is None:
 			in_exp = self.input_expression
 			self._output_expression = self.wrapped_get_output_expression(in_exp)
 		return self._output_expression
 
-	def get_output_expression(self, input_expression):
+	def get_output_expression(self, input_expression:Expression) -> Expression:
 		raise NotImplementedError
-	
-	def wrapped_get_output_expression(self, input_expression):
+
+	def wrapped_get_output_expression(self, input_expression:Expression) -> Expression:
 		get_out_func = self.__class__.get_output_expression
 		for deco in self.get_output_expression_decorators:
 			get_out_func = deco(get_out_func)
@@ -72,17 +76,17 @@ class Action(MF_Base):
 
 
 	@property 
-	def addressmap(self):
+	def addressmap(self) -> list:
 		if self._addressmap is None:
 			in_exp = self.input_expression
 			out_exp = self.output_expression
 			self._addressmap = self.wrapped_get_addressmap(in_exp, out_exp)
 		return self._addressmap
 
-	def get_addressmap(self, input_expression, output_expression):
+	def get_addressmap(self, input_expression:Expression, output_expression:Expression) -> list:
 		raise NotImplementedError
 
-	def wrapped_get_addressmap(self, input_expression, output_expression):
+	def wrapped_get_addressmap(self, input_expression:Expression, output_expression:Expression) -> list:
 		get_admap_func = self.__class__.get_addressmap
 		for deco in self.get_addressmap_decorators:
 			get_admap_func = deco(get_admap_func)
@@ -148,13 +152,13 @@ class Action(MF_Base):
 	get_addressmap_decorators = (
 		preaddress_get_addressmap,
 		autoparen_get_addressmap,
-		autoop_get_addressmap,
+		# autoop_get_addressmap,
 	)
 
 
 
 	@property 
-	def glyphmap(self):
+	def glyphmap(self) -> list:
 		if self._glyphmap is None:
 			in_exp = self.input_expression
 			out_exp = self.output_expression
@@ -162,7 +166,7 @@ class Action(MF_Base):
 			self._glyphmap = self.wrapped_get_glyphmap(in_exp, out_exp, admap)
 		return self._glyphmap
 
-	def get_glyphmap(self, input_expression, output_expression, addressmap, include_unmentioned=True):
+	def get_glyphmap(self, input_expression:Expression, output_expression:Expression, addressmap:list, include_unmentioned=True) -> list:
 		def process_entry(entry, expression:Expression):
 			if isinstance(entry, str): # Address, such as '102()'
 				return expression.get_glyphs_at_address(entry)
@@ -197,7 +201,7 @@ class Action(MF_Base):
 				glyphmap.append([[i],[j],{}])
 		return glyphmap
 
-	def wrapped_get_glyphmap(self, input_expression, output_expression, addressmap, include_unmentioned=True):
+	def wrapped_get_glyphmap(self, input_expression:Expression, output_expression:Expression, addressmap:list, include_unmentioned=True) -> list:
 		get_glyphmap_func = self.__class__.get_glyphmap
 		for deco in self.get_glyphmap_decorators:
 			get_glyphmap_func = deco(get_glyphmap_func)
@@ -222,6 +226,22 @@ class Action(MF_Base):
 	get_glyphmap_decorators = (
 		autokwarg_get_glyphmap,
 	)
+
+
+
+	def get_animation(self, **kwargs):
+		return TransformByGlyphMap(
+			self.input_expression.mob,
+			self.output_expression.mob,
+			*self.glyphmap,
+			default_introducer = self.introducer,
+			default_introducer_kwargs = self.introducer_kwargs,
+			default_remover = self.remover,
+			default_remover_kwargs = self.remover_kwargs,
+			auto_morph = self.auto_resolve,
+			auto_resolve_kwargs = self.auto_resolve_kwargs,
+			**kwargs
+		)
 
 
 
@@ -266,23 +286,6 @@ class Action(MF_Base):
 		addresses = self.get_trigger_addresses(in_exp)
 		glyphs = in_exp.get_glyphs_at_addresses(*addresses)
 		return glyphs
-
-
-
-	def get_animation(self, **kwargs):
-		return TransformByGlyphMap(
-			self.input_expression.mob,
-			self.output_expression.mob,
-			*self.glyphmap,
-			default_introducer = self.introducer,
-			default_introducer_kwargs = self.introducer_kwargs,
-			default_remover = self.remover,
-			default_remover_kwargs = self.remover_kwargs,
-			auto_morph = self.auto_resolve,
-			auto_resolve_kwargs = self.auto_resolve_kwargs,
-			**kwargs
-		)
-
 
 
 

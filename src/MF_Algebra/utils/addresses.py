@@ -26,7 +26,7 @@ def apply_addressmap(address:str, addressmap:list, reverse:bool=False) -> set:
 	results = set()
 
 	for from_ad, to_ad in zip(from_ads, to_ads):
-		if isinstance(from_ad, type) or isinstance(to_ad, type):
+		if isinstance(from_ad, type) or isinstance(to_ad, type) or from_ad == [] or to_ad == []:
 			# Address is being explicitly animated in or out
 			return None
 
@@ -34,12 +34,10 @@ def apply_addressmap(address:str, addressmap:list, reverse:bool=False) -> set:
 
 		# Case 1: address is equal to from_ad or some prefix of it
 		if address == from_ad[:la]:
-			if to_ad == []: return None
 			results.add(to_ad[:la-lf or None])
 
 		# Case 2: from_ad is a prefix of address
 		elif from_ad == address[:lf]:
-			if to_ad == []: return None
 			results.add(to_ad + address[lf:])
 
 	return results
