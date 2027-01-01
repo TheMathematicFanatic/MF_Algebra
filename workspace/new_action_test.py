@@ -152,10 +152,22 @@ class TestNewActions2(Scene):
 # re.accept_input(A)
 # re.glyphmap
 
+def debug():
+	A = x**2+y**2
+	B = A/A + A/A
+	C = B**B + B**B
 
-A = x**2+y**2
-B = A/A + A/A
-C = B**B + B**B
+	swap = swap_children_().pread('1001')
 
+	swap.accept_input(C)
+	None
+	swap.input_expression
+	None
+	swap.output_expression
+	None
+	swap.addressmap
+	None
+	swap.glyphmap
+	None
 
-
+debug()

@@ -152,7 +152,7 @@ class Action(MF_Base):
 	get_addressmap_decorators = (
 		preaddress_get_addressmap,
 		autoparen_get_addressmap,
-		# autoop_get_addressmap,
+		autoop_get_addressmap,
 	)
 
 
